@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benefit/Goal Taxonomy (JA)",
+  "type": "object",
+  "properties": {
+    "codes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "labelJa"],
+        "properties": {
+          "code": {"type": "string"},
+          "labelJa": {"type": "string"},
+          "description": {"type": ["string", "null"]}
+        }
+      }
+    }
+  },
+  "codes": [
+    {"code": "ANTIOXIDANT", "labelJa": "抗酸化", "description": "酸化ストレス軽減に寄与する可能性"},
+    {"code": "SKIN_HEALTH", "labelJa": "美肌", "description": "皮膚の健康・潤い・紫外線ダメージ対策の支援"},
+    {"code": "UV_PROTECTION", "labelJa": "紫外線対策", "description": "光老化・日焼けダメージ軽減に関する示唆"},
+    {"code": "CARDIOVASCULAR", "labelJa": "心血管サポート", "description": "血圧・脂質・血管機能への支援"},
+    {"code": "IMMUNITY", "labelJa": "免疫サポート", "description": "免疫機能の維持・支援"},
+    {"code": "ANTI_INFLAMMATORY", "labelJa": "抗炎症", "description": "炎症マーカー低減に関する示唆"},
+    {"code": "GUT_HEALTH", "labelJa": "腸活", "description": "腸内環境・排便リズムの支援"},
+    {"code": "EYE_HEALTH", "labelJa": "眼の健康", "description": "網膜・黄斑・ブルーライト対策の支援"},
+    {"code": "BLOOD_SUGAR", "labelJa": "血糖コントロール", "description": "食後血糖の上昇抑制に関する示唆"},
+    {"code": "BLOOD_PRESSURE", "labelJa": "血圧ケア", "description": "血圧維持・降圧に関する示唆"}
+  ]
+}
+

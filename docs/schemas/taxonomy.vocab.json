@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biteful.local/schemas/taxonomy.vocab.json",
+  "title": "Taxonomy Vocabulary",
+  "type": "object",
+  "properties": {
+    "roots": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "paths": {
+      "description": "許可される分類パス（先頭はroot）",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {"type": "string"},
+        "minItems": 1
+      }
+    }
+  },
+  "required": ["roots", "paths"],
+  "examples": []
+}
+

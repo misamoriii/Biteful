@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Biteful LLM Tools",
+  "type": "object",
+  "properties": {
+    "searchIngredients": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string"},
+        "filters": {
+          "type": "object",
+          "properties": {
+            "goals": {"type": "array", "items": {"type": "string"}},
+            "category": {"type": "string"},
+            "excludeAllergens": {"type": "array", "items": {"type": "string"}},
+            "diet": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "limit": {"type": "integer", "minimum": 1, "maximum": 20}
+      },
+      "required": ["query"]
+    },
+    "getIngredient": {
+      "type": "object",
+      "properties": {"id": {"type": "string"}},
+      "required": ["id"]
+    },
+    "suggestByGoal": {
+      "type": "object",
+      "properties": {
+        "goals": {"type": "array", "items": {"type": "string"}},
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "allergies": {"type": "array", "items": {"type": "string"}},
+            "avoid": {"type": "array", "items": {"type": "string"}},
+            "diet": {"type": "array", "items": {"type": "string"}},
+            "medications": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "limit": {"type": "integer", "minimum": 1, "maximum": 10}
+      },
+      "required": ["goals"]
+    },
+    "getPairings": {
+      "type": "object",
+      "properties": {
+        "ingredientIds": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["ingredientIds"]
+    },
+    "addToShoppingList": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "qty": {"type": "string"},
+              "note": {"type": "string"}
+            },
+            "required": ["name"]
+          }
+        }
+      },
+      "required": ["items"]
+    },
+    "recordFavorite": {
+      "type": "object",
+      "properties": {"id": {"type": "string"}},
+      "required": ["id"]
+    }
+  }
+}
